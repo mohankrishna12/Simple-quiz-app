@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UPSC Quiz App</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff8e1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .quiz-container {
+    background: #ffecb3;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    margin: 12px 0;
+    background: #fff3e0;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 1.1rem;
+    border: 2px solid transparent;
+  }
+  li:hover {
+    background: #ffe0b2;
+  }
+  li.selected {
+    border-color: #f57c00;
+    background: #ffb74d;
+  }
+  button {
+    margin-top: 1.5rem;
+    background: #f57c00;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #e65100;
+  }
+  #result {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #bf360c;
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h2 id="question">Question Text</h2>
+  <ul id="answers"></ul>
+  <button id="nextBtn">Next</button>
+  <div id="result"></div>
+</div>
+
+<script>
+  const quizData = [
+    {
+      question: "Which Article of the Indian Constitution deals with the fundamental rights?",
+      a: "Article 12",
+      b: "Article 14",
+      c: "Article 19",
+      d: "Article 21",
+      correct: "a"
+    },
+    {
+      question: "Who was the first Governor-General of independent India?",
+      a: "C. Rajagopalachari",
+      b: "Lord Mountbatten",
+      c: "Lord Wavell",
+      d: "Rajendra Prasad",
+      correct: "b"
+    },
+    {
+      question: "The Reserve Bank of India was nationalized in which year?",
+      a: "1947",
+      b: "1949",
+      c: "1951",
+      d: "1955",
+      correct: "c"
+    },
+    {
+      question: "Who wrote the book 'India Wins Freedom'?",
+      a: "Jawaharlal Nehru",
+      b: "Mahatma Gandhi",
+      c: "Sardar Patel",
+      d: "Subhas Chandra Bose",
+      correct: "d"
+    }
+  ];
+
+  const questionEl = document.getElementById('question');
+  const answersEl = document.getElementById('answers');
+  const nextBtn = document.getElementById('nextBtn');
+  const resultEl = document.getElementById('result');
+
+  let currentQuestion = 0;
+  let score = 0;
+  let selectedAnswer = null;
+
+  function loadQuestion() {
+    selectedAnswer = null;
+    resultEl.textContent = '';
+    const q = quizData[currentQuestion];
+    questionEl.textContent = q.question;
+    answersEl.innerHTML = `
+      <li data-value="a">${q.a}</li>
+      <li data-value="b">${q.b}</li>
+      <li data-value="c">${q.c}</li>
+      <li data-value="d">${q.d}</li>
+    `;
+    document.querySelectorAll('#answers li').forEach(li => {
+      li.addEventListener('click', () => {
+        document.querySelectorAll('#answers li').forEach(i => i.classList.remove('selected'));
+        li.classList.add('selected');
+        selectedAnswer = li.getAttribute('data-value');
+      });
+    });
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (!selectedAnswer) {
+      alert('Please select an answer before moving on.');
+      return;
+    }
+    if(selectedAnswer === quizData[currentQuestion].correct) {
+      score++;
+    }
+    currentQuestion++;
+    if(currentQuestion < quizData.length) {
+      loadQuestion();
+    } else {
+      questionEl.textContent = "Quiz Complete!";
+      answersEl.innerHTML = '';
+      nextBtn.style.display = 'none';
+      resultEl.textContent = `Your Score: ${score} / ${quizData.length} (${((score/quizData.length)*100).toFixed(1)}%)`;
+    }
+  });
+
+  loadQuestion();
+</script>
+
+</div>
+
+</body>
+</html>
